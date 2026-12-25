@@ -1,67 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="description" content="Clash Progress - track your village upgrades, resources and max-out journey.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Clash Progress - track your village Town Hall and upgrades.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
 <title>Clash Progress</title>
 </head>
 <body>
 <div class="app-shell">
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">⚔</div><div><b>CLASH</b><span>PROGRESS</span></div></div>
-    <div class="side-label">WORKSPACE</div>
-    <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
-    <button class="nav" data-view="upgrades">⇧ <span>Upgrade tracker</span></button>
-    <button class="nav" data-view="resources">◈ <span>Resources & time</span></button>
-    <button class="nav" data-view="village">⌂ <span>My villages</span></button>
-    <div class="sidebar-bottom"><div class="sync-dot"></div><span>Saved on this device</span></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button class="mobile-brand" id="menuBtn">☰</button><div><div class="eyebrow">YOUR VILLAGE COMMAND CENTER</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><select id="villageSelect" aria-label="Select village"></select><button class="avatar" title="Local demo">CP</button></div></header>
-    <section id="view-overview" class="view">
-      <div class="welcome"><div><div class="eyebrow gold">PLAYER DASHBOARD</div><h2 id="welcomeTitle">Your journey to max starts here.</h2><p>Track every upgrade. Plan your resources. See how far you've come.</p></div><button class="primary" id="quickAdd">＋ Add upgrade</button></div>
-      <div class="stats-grid">
-        <article class="stat-card hero-stat"><div class="stat-top"><span>VILLAGE COMPLETION</span><span>◉</span></div><div class="big-number" id="completion">0%</div><div class="progress"><i id="completionBar"></i></div><small id="completedCount">0 of 0 upgrades completed</small></article>
-        <article class="stat-card"><div class="stat-top"><span>UPGRADES LEFT</span><span>⇧</span></div><div class="big-number" id="remainingCount">0</div><small>Items still to max</small></article>
-        <article class="stat-card"><div class="stat-top"><span>IN PROGRESS</span><span>◷</span></div><div class="big-number" id="inProgressCount">0</div><small>Currently upgrading</small></article>
-        <article class="stat-card"><div class="stat-top"><span>ESTIMATED TIME</span><span>⌛</span></div><div class="big-number compact" id="timeLeft">—</div><small>Based on entered durations</small></article>
-      </div>
-      <div class="content-grid">
-        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR PROGRESS</div><h3>Upgrade breakdown</h3></div><button class="text-btn" data-goto="upgrades">View all →</button></div><div id="categoryBreakdown" class="breakdown"></div></article>
-        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">NEXT STEPS</div><h3>Upgrade queue</h3></div><span class="pill">UP NEXT</span></div><div id="nextUp" class="queue"></div></article>
-      </div>
-      <article class="panel resource-strip"><div><div class="eyebrow">RESOURCES TO MAX</div><h3>Remaining resource estimate</h3><p class="muted">Calculated from the costs you enter for each unfinished upgrade.</p></div><div class="resource-values" id="resourceSummary"></div></article>
-    </section>
-    <section id="view-upgrades" class="view hidden">
-      <div class="section-intro"><div><div class="eyebrow">VILLAGE DEVELOPMENT</div><h2>Upgrade tracker</h2><p>Keep buildings, heroes, pets, walls and research in one place.</p></div><button class="primary" id="addUpgrade">＋ New upgrade</button></div>
-      <div class="filters"><input id="searchInput" placeholder="Search upgrades…" /><select id="categoryFilter"><option value="All">All categories</option><option>Buildings</option><option>Heroes</option><option>Pets</option><option>Walls</option><option>Research</option><option>Other</option></select><select id="statusFilter"><option value="All">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select></div>
-      <div class="panel table-panel"><div class="upgrade-list" id="upgradeList"></div></div>
-    </section>
-    <section id="view-resources" class="view hidden">
-      <div class="section-intro"><div><div class="eyebrow">PLAN AHEAD</div><h2>Resources & time</h2><p>A planning estimate based on your remaining upgrade entries.</p></div></div>
-      <div class="stats-grid three"><article class="stat-card"><div class="stat-top">GOLD REQUIRED</div><div class="big-number" id="goldTotal">0</div><small>Across unfinished upgrades</small></article><article class="stat-card"><div class="stat-top">ELIXIR REQUIRED</div><div class="big-number" id="elixirTotal">0</div><small>Across unfinished upgrades</small></article><article class="stat-card"><div class="stat-top">DARK ELIXIR REQUIRED</div><div class="big-number" id="darkTotal">0</div><small>Across unfinished upgrades</small></article></div>
-      <article class="panel"><div class="eyebrow">TIME ESTIMATE</div><h3>How long to finish?</h3><div class="time-calc"><div><span class="muted">Builder time remaining</span><b id="builderDays">0 days</b></div><div><span class="muted">Research time remaining</span><b id="researchDays">0 days</b></div><div><span class="muted">Estimated total calendar time</span><b class="gold-text" id="calendarDays">0 days</b></div></div><p class="note">This is a simplified estimate. It assumes upgrades can run in parallel according to the builder and research slots you configure. It does not automatically include boosts, magic items, season bonuses or game balance changes.</p></article>
-    </section>
-    <section id="view-village" class="view hidden">
-      <div class="section-intro"><div><div class="eyebrow">YOUR ACCOUNTS</div><h2>My villages</h2><p>Keep multiple villages separate on this device.</p></div><button class="primary" id="addVillage">＋ Add village</button></div>
-      <div id="villageCards" class="village-grid"></div>
-    </section>
-    <footer>CLASH PROGRESS <span>Unofficial fan-made companion · Not affiliated with Supercell</span></footer>
-  </main>
-</div>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">⚔</div><div><b>CLASH</b><span>PROGRESS</span></div></div>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
+  <button class="nav" data-view="upgrades">⇧ <span>Upgrade tracker</span></button>
+  <button class="nav" data-view="resources">◈ <span>Resources & time</span></button>
+  <button class="nav" data-view="village">⌂ <span>My villages</span></button>
+  <div class="sidebar-bottom"><span class="sync-dot"></span><span>Saved on this device</span></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="mobile-brand" id="menuBtn">☰</button>
+  <div><div class="eyebrow">YOUR VILLAGE COMMAND CENTER</div><h1 id="pageTitle">Overview</h1></div>
+  <div class="top-actions"><select id="villageSelect" aria-label="Select village"></select><span class="avatar">CP</span></div>
+</header>
+
+<section id="view-overview" class="view">
+  <div class="welcome">
+    <div><div class="eyebrow gold">PLAYER DASHBOARD</div><h2 id="welcomeTitle">Your journey to max starts here.</h2>
+    <p>Track every upgrade. Plan your resources. See how far you've come.</p></div>
+    <button class="primary" id="quickAdd">＋ Add upgrade</button>
+  </div>
+  <article class="panel th-panel">
+    <div><div class="eyebrow">TOWN HALL PROGRESSION</div><h3>Current Town Hall</h3><p class="muted">Set the Town Hall level for this village. This is a manual tracker, not an automatic game sync.</p></div>
+    <div class="th-controls"><label for="townHallSelect">Town Hall level</label><select id="townHallSelect"></select><span id="thLabel" class="th-label">Town Hall —</span></div>
+  </article>
+  <div class="stats-grid">
+    <article class="stat-card hero-stat"><div class="stat-top"><span>TRACKED COMPLETION</span><span>◉</span></div><div class="big-number" id="completion">0%</div><div class="progress"><i id="completionBar"></i></div><small id="completedCount">0 of 0 tracked entries completed</small></article>
+    <article class="stat-card"><div class="stat-top"><span>UPGRADES LEFT</span><span>⇧</span></div><div class="big-number" id="remainingCount">0</div><small>Tracked entries still to max</small></article>
+    <article class="stat-card"><div class="stat-top"><span>IN PROGRESS</span><span>◷</span></div><div class="big-number" id="inProgressCount">0</div><small>Currently upgrading</small></article>
+    <article class="stat-card"><div class="stat-top"><span>ESTIMATED TIME</span><span>⌛</span></div><div class="big-number compact" id="timeLeft">—</div><small>Based on entered durations</small></article>
+  </div>
+  <div class="content-grid">
+    <article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR PROGRESS</div><h3>Upgrade breakdown</h3></div><button class="text-btn" data-goto="upgrades">View all →</button></div><div id="categoryBreakdown" class="breakdown"></div></article>
+    <article class="panel"><div class="panel-heading"><div><div class="eyebrow">NEXT STEPS</div><h3>Upgrade queue</h3></div><span class="pill">UP NEXT</span></div><div id="nextUp" class="queue"></div></article>
+  </div>
+  <article class="panel resource-strip"><div><div class="eyebrow">RESOURCES TO MAX</div><h3>Remaining resource estimate</h3><p class="muted">Calculated from the costs entered for unfinished upgrades.</p></div><div class="resource-values" id="resourceSummary"></div></article>
+  <p class="note">Completion is based only on entries you add. It is not the percentage of every item in the official game.</p>
+</section>
+
+<section id="view-upgrades" class="view hidden">
+  <div class="section-intro"><div><div class="eyebrow">VILLAGE DEVELOPMENT</div><h2>Upgrade tracker</h2><p>Track buildings, heroes, pets, walls and research.</p></div><button class="primary" id="addUpgrade">＋ New upgrade</button></div>
+  <div class="filters"><input id="searchInput" placeholder="Search upgrades…" /><select id="categoryFilter"><option value="All">All categories</option><option>Buildings</option><option>Heroes</option><option>Pets</option><option>Walls</option><option>Research</option><option>Other</option></select><select id="statusFilter"><option value="All">All statuses</option><option>Not started</option><option>In progress</option><option>Completed</option></select></div>
+  <div class="panel table-panel"><div class="upgrade-list" id="upgradeList"></div></div>
+</section>
+
+<section id="view-resources" class="view hidden">
+  <div class="section-intro"><div><div class="eyebrow">PLAN AHEAD</div><h2>Resources & time</h2><p>Planning estimates based on your remaining upgrade entries.</p></div></div>
+  <div class="stats-grid three">
+    <article class="stat-card"><div class="stat-top">GOLD REQUIRED</div><div class="big-number" id="goldTotal">0</div><small>Across unfinished upgrades</small></article>
+    <article class="stat-card"><div class="stat-top">ELIXIR REQUIRED</div><div class="big-number" id="elixirTotal">0</div><small>Across unfinished upgrades</small></article>
+    <article class="stat-card"><div class="stat-top">DARK ELIXIR REQUIRED</div><div class="big-number" id="darkTotal">0</div><small>Across unfinished upgrades</small></article>
+  </div>
+  <article class="panel"><div class="eyebrow">TIME ESTIMATE</div><h3>How long to finish?</h3><div class="time-calc"><div><span class="muted">Builder time remaining</span><b id="builderDays">0 days</b></div><div><span class="muted">Research time remaining</span><b id="researchDays">0 days</b></div><div><span class="muted">Estimated total calendar time</span><b class="gold-text" id="calendarDays">0 days</b></div></div><p class="note">Simplified estimate. It assumes builder upgrades run in parallel using your configured builder count. It excludes boosts, magic items, season bonuses and other game modifiers.</p></article>
+</section>
+
+<section id="view-village" class="view hidden">
+  <div class="section-intro"><div><div class="eyebrow">YOUR ACCOUNTS</div><h2>My villages</h2><p>Keep multiple villages separate on this device.</p></div><button class="primary" id="addVillage">＋ Add village</button></div>
+  <div id="villageCards" class="village-grid"></div>
+</section>
+<footer>CLASH PROGRESS <span>Unofficial fan-made companion · Not affiliated with Supercell</span></footer>
+</main></div>
+
 <div class="modal-backdrop hidden" id="modal">
- <form class="modal" id="upgradeForm">
+<form class="modal" id="upgradeForm">
   <div class="modal-head"><div><div class="eyebrow">UPGRADE DETAILS</div><h2 id="modalTitle">Add upgrade</h2></div><button type="button" class="icon-btn" id="closeModal">✕</button></div>
   <input type="hidden" id="editId">
   <label>Upgrade name<input id="itemName" required placeholder="e.g. Archer Queen"></label>
   <div class="form-row"><label>Category<select id="itemCategory"><option>Buildings</option><option>Heroes</option><option>Pets</option><option>Walls</option><option>Research</option><option>Other</option></select></label><label>Status<select id="itemStatus"><option>Not started</option><option>In progress</option><option>Completed</option></select></label></div>
   <div class="form-row"><label>Current level<input id="currentLevel" type="number" min="0" value="1"></label><label>Target level<input id="targetLevel" type="number" min="1" value="2"></label></div>
-  <div class="form-row"><label>Gold cost<input id="goldCost" type="number" min="0" value="0"></label><label>Elixir cost<input id="elixirCost" type="number" min="0" value="0"></label></div>
-  <div class="form-row"><label>Dark elixir cost<input id="darkCost" type="number" min="0" value="0"></label><label>Duration (hours)<input id="duration" type="number" min="0" step=".5" value="0"></label></div>
+  <div class="form-row"><label>Gold cost per level<input id="goldCost" type="number" min="0" value="0"></label><label>Elixir cost per level<input id="elixirCost" type="number" min="0" value="0"></label></div>
+  <div class="form-row"><label>Dark elixir per level<input id="darkCost" type="number" min="0" value="0"></label><label>Duration per level (hours)<input id="duration" type="number" min="0" step=".5" value="0"></label></div>
   <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save upgrade</button></div>
- </form>
-</div>
+</form></div>
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>
 </body></html>
