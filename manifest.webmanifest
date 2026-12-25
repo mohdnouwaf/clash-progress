@@ -1,0 +1,9 @@
+{
+  "name": "Clash Progress",
+  "short_name": "Clash Progress",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Track your Clash of Clans village progress."
+}
